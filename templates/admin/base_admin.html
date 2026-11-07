@@ -3,26 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Admin{% endblock %} - Café & Barista Shop</title>
+    <title>{% block title %}Admin{% endblock %} — Café & Barista</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
     <nav class="admin-nav">
         <div class="container">
-            <a href="/admin/" class="admin-nav-brand">☕ Admin</a>
+            <a href="/admin/" class="admin-nav-brand">☕ Café &amp; Barista · Admin</a>
             <ul class="admin-nav-links">
                 <li><a href="/admin/">Dashboard</a></li>
                 <li><a href="/admin/productos">Productos</a></li>
                 <li><a href="/admin/pedidos">Pedidos</a></li>
-                <li><a href="/admin/logout">Cerrar sesión</a></li>
-                <li><a href="/">← Tienda</a></li>
+                <li><a href="/">← Ver Tienda</a></li>
+                <li><a href="/admin/logout">Salir</a></li>
             </ul>
         </div>
     </nav>
     <main class="admin-main container">
+        {% if db_error %}
+        <div class="admin-alert">
+            <strong>Aviso de conexión a Base de Datos:</strong> {{ db_error }}. Verifica la variable <code>DATABASE_URL</code> en Vercel/Supabase.
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 </body>

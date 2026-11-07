@@ -1,9 +1,14 @@
 {
-  "version": 2,
-  "routes": [{ "src": "/(.*)", "dest": "/api/index.py" }],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
   "functions": {
     "api/index.py": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "{templates,css,js,img,data,supabase}/**"
     }
   }
 }

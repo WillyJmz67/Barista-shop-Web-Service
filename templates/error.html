@@ -1,16 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Error en pago - Café & Barista Shop{% endblock %}
+{% block title %}Aviso — Café & Barista{% endblock %}
 {% block content %}
-<section class="section" style="padding-top:4rem;text-align:center;min-height:60vh">
-    <div class="container">
-        <div style="font-size:4rem;margin-bottom:1rem">❌</div>
-        <h1 style="font-size:2rem;color:var(--color-primary);margin-bottom:0.5rem">Error en el pago</h1>
-        <p style="color:var(--color-text-light);margin-bottom:2rem;font-size:1.1rem">
-            El pago no pudo completarse. Puedes intentar de nuevo o contactarnos por WhatsApp.
+<section class="section" style="padding:5rem 0;text-align:center;min-height:62vh;display:flex;align-items:center">
+    <div class="container" style="max-width:560px">
+        <p class="eyebrow">Atención en Barra</p>
+        <h1 style="font-family:var(--serif);font-size:2.6rem;color:var(--ink);margin:0.6rem 0">
+            {{ message | default("No encontramos esta página") }}
+        </h1>
+        <p style="color:var(--ink-soft);margin-bottom:2rem;font-size:1rem">
+            Puedes regresar al catálogo principal o escribirnos directamente por WhatsApp para asistirte al instante.
         </p>
-        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-            <a href="/" class="btn btn-primary">Volver a la tienda</a>
-            <a href="#" class="btn btn-whatsapp" id="errorWhatsApp">💬 Contactar</a>
+        <div style="display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap">
+            <a href="/" class="btn btn-primary">Ir al inicio</a>
+            <a href="/productos/" class="btn btn-light">Ver catálogo</a>
+            <a href="#" class="btn btn-whatsapp" id="errorWhatsApp">💬 WhatsApp</a>
         </div>
     </div>
 </section>

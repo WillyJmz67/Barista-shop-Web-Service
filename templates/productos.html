@@ -1,76 +1,46 @@
 {% extends "base.html" %}
 
-{% block title %}Boutique — Café & Barista{% endblock %}
-{% block meta_desc %}Catálogo curado de utensilios, filtros, herramientas y accesorios para café de especialidad. Envíos a toda Colombia.{% endblock %}
+{% block title %}Catálogo & Boutique — Café & Barista{% endblock %}
+{% block meta_desc %}Catálogo curado de utensilios, filtros, herramientas de precisión y kits para café de especialidad. Envíos a toda Colombia.{% endblock %}
 
 {% block content %}
-<section class="section" style="padding-top:3rem">
+<section class="section" style="padding-top:3.2rem">
     <div class="container">
         <div class="section-header">
-            <p class="eyebrow">Catálogo</p>
-            <h1>La Boutique</h1>
-            <p>Cada pieza fue probada en mesa antes de entrar a la colección.</p>
+            <p class="eyebrow">Colección Completa</p>
+            <h1>Catálogo de Barismo</h1>
+            <p>Explora nuestra selección de métodos de extracción, molinos, filtros y accesorios calibrados para café de especialidad.</p>
             <div class="divider"></div>
         </div>
 
-        <div class="filtros">
-            <button class="btn btn-outline filtro-btn active" data-cat="todas">Toda la colección</button>
-            <button class="btn btn-outline filtro-btn" data-cat="utensilios">Utensilios</button>
-            <button class="btn btn-outline filtro-btn" data-cat="filtros">Filtros</button>
-            <button class="btn btn-outline filtro-btn" data-cat="herramientas">Herramientas</button>
-            <button class="btn btn-outline filtro-btn" data-cat="accesorios">Accesorios</button>
-            <button class="btn btn-outline filtro-btn" data-cat="kits">Kits</button>
+        <div class="catalog-toolbar">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="searchInput" placeholder="Buscar por nombre, método (ej. V60, Chemex, molino, báscula)..." aria-label="Buscar productos">
+            </div>
+            <div class="toolbar-controls">
+                <span class="catalog-count" id="catalogCount">Cargando catálogo...</span>
+                <select class="sort-select" id="sortSelect" aria-label="Ordenar por">
+                    <option value="featured">Ordenar: Destacados</option>
+                    <option value="price-asc">Precio: Menor a Mayor</option>
+                    <option value="price-desc">Precio: Mayor a Menor</option>
+                    <option value="name-asc">Nombre: A – Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filtros" id="categoryFilters">
+            <button class="btn btn-outline filtro-btn active" data-cat="todas">Toda la colección <span class="filtro-count" data-count-for="todas"></span></button>
+            <button class="btn btn-outline filtro-btn" data-cat="utensilios">Utensilios &amp; Métodos <span class="filtro-count" data-count-for="utensilios"></span></button>
+            <button class="btn btn-outline filtro-btn" data-cat="herramientas">Herramientas Pro <span class="filtro-count" data-count-for="herramientas"></span></button>
+            <button class="btn btn-outline filtro-btn" data-cat="filtros">Filtros <span class="filtro-count" data-count-for="filtros"></span></button>
+            <button class="btn btn-outline filtro-btn" data-cat="accesorios">Cerámica &amp; Accesorios <span class="filtro-count" data-count-for="accesorios"></span></button>
+            <button class="btn btn-outline filtro-btn" data-cat="kits">Kits de Regalo <span class="filtro-count" data-count-for="kits"></span></button>
         </div>
 
         <div class="productos-grid" id="productosGrid"></div>
     </div>
 </section>
-
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Café & Barista</h4>
-                <p>Curaduría colombiana para el ritual del café en casa.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Boutique</h4>
-                <ul>
-                    <li><a href="/productos/?cat=utensilios">Utensilios</a></li>
-                    <li><a href="/productos/?cat=filtros">Filtros</a></li>
-                    <li><a href="/productos/?cat=herramientas">Herramientas</a></li>
-                    <li><a href="/productos/?cat=accesorios">Accesorios</a></li>
-                    <li><a href="/productos/?cat=kits">Kits</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Ayuda</h4>
-                <ul>
-                    <li><a href="#">Cómo comprar</a></li>
-                    <li><a href="#">Envíos y entregas</a></li>
-                    <li><a href="#">Garantía y cambios</a></li>
-                    <li><a href="#">Contacto</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contacto</h4>
-                <ul>
-                    <li><a href="#" id="footerWhatsApp">WhatsApp concierge</a></li>
-                    <li><a href="#">hola@cafebarista.co</a></li>
-                    <li><a href="#">Villavicencio, Colombia</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>&copy; 2026 Café & Barista. Todos los derechos reservados.</span>
-            <div class="footer-social">
-                <a href="#" title="Instagram">Ig</a>
-                <a href="#" title="TikTok">Tk</a>
-                <a href="#" title="YouTube">Yt</a>
-            </div>
-        </div>
-    </div>
-</footer>
 {% endblock %}
 
 {% block scripts %}

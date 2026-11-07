@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Café & Barista Shop</title>
+    <title>Acceso Admin — Café & Barista</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .admin-login {
@@ -13,72 +14,109 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--color-bg);
+            background: radial-gradient(800px 400px at 50% 0%, #2c1f16 0%, #140e0a 100%);
+            padding: 1.5rem;
         }
         .login-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-md);
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            padding: 2.6rem 2.2rem;
+            border-radius: 22px;
+            box-shadow: var(--shadow-lg);
             width: 100%;
-            max-width: 400px;
+            max-width: 410px;
+            text-align: center;
+        }
+        .login-mark {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--espresso);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
         }
         .login-card h1 {
-            font-size: 1.5rem;
-            text-align: center;
-            margin-bottom: 0.5rem;
+            font-family: var(--serif);
+            font-size: 2rem;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
         }
         .login-card p {
-            text-align: center;
-            color: var(--color-text-light);
-            margin-bottom: 1.5rem;
+            color: var(--ink-soft);
+            margin-bottom: 1.6rem;
             font-size: 0.9rem;
         }
-        .login-card input {
+        .login-card input[type="password"] {
             width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            font-size: 1rem;
+            padding: 0.82rem 1rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            font-size: 0.95rem;
             margin-bottom: 1rem;
+            font-family: inherit;
+            background: #fff;
+        }
+        .login-card input[type="password"]:focus {
+            outline: none;
+            border-color: var(--gold-deep);
+            box-shadow: 0 0 0 3px rgba(198, 156, 99, 0.2);
         }
         .login-card button {
             width: 100%;
-            padding: 0.75rem;
-            background: var(--color-primary);
-            color: white;
+            padding: 0.88rem;
+            background: var(--espresso);
+            color: #f7efe2;
             border: none;
-            border-radius: var(--radius-sm);
-            font-size: 1rem;
-            font-weight: 600;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
             cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .login-card button:hover {
+            background: var(--gold-deep);
+            color: #fff;
         }
         .error {
-            color: #e74c3c;
+            background: #fce8e6;
+            color: #a51d24;
+            padding: 0.65rem 0.9rem;
+            border-radius: 10px;
             font-size: 0.85rem;
-            text-align: center;
             margin-bottom: 1rem;
+            font-weight: 600;
         }
         .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 1rem;
+            display: inline-block;
+            margin-top: 1.3rem;
             font-size: 0.85rem;
-            color: var(--color-text-light);
+            color: var(--ink-soft);
             text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            color: var(--ink);
         }
     </style>
 </head>
 <body>
     <div class="admin-login">
         <div class="login-card">
-            <h1>🔐 Admin</h1>
-            <p>Café & Barista Shop</p>
+            <div class="login-mark">CB</div>
+            <h1>Panel de Gestión</h1>
+            <p>Café &amp; Barista Atelier</p>
             {% if error %}<div class="error">{{ error }}</div>{% endif %}
             <form method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="password" name="password" placeholder="Contraseña" required autofocus>
-                <button type="submit">Ingresar</button>
+                <input type="password" name="password" placeholder="Contraseña de administrador" required autofocus>
+                <button type="submit">Ingresar al panel</button>
             </form>
             <a href="/" class="back-link">← Volver a la tienda</a>
         </div>

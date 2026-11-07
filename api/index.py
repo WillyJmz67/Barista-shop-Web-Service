@@ -13,29 +13,49 @@ if str(ROOT) not in sys.path:
 
 os.environ.setdefault("VERCEL", "1")
 
-from app import app  # noqa: E402
+import app as _app_module  # noqa: E402
+from app import app  # noqa: E402  — instancia Flask
+
+# En Vercel serverless, garantizamos que template_folder y _STATIC_DIRS
+# apunten siempre a la raíz real del proyecto empaquetado.
+app.template_folder = str(ROOT / "templates")
+_app_module._STATIC_DIRS["js"] = str(ROOT / "js")
+_app_module._STATIC_DIRS["css"] = str(ROOT / "css")
+_app_module._STATIC_DIRS["img"] = str(ROOT / "img")
+_app_module._STATIC_DIRS["data"] = str(ROOT / "data")
 
 
 class VercelPathFix:
-    """Red de seguridad: si el runtime entrega PATH_INFO del destino
-    (/api/index) en vez de la ruta original, intenta recuperarla de
-    REQUEST_URI/RAW_URI antes de que Flask resuelva rutas."""
+    """Garantiza que PATH_INFO conserve la ruta original solicitada cuando
+    Vercel redirige todo el tráfico hacia /api/index."""
 
     def __init__(self, wsgi_app):
         self.wsgi_app = wsgi_app
 
     def __call__(self, environ, start_response):
         path = environ.get("PATH_INFO", "")
-        if path in ("/api/index", "/api/index.py"):
-            for key in ("REQUEST_URI", "RAW_URI", "HTTP_X_ORIGINAL_URL"):
+        if not path or path in ("/api/index", "/api/index.py", "api/index", "api/index.py"):
+            for key in (
+                "HTTP_X_ORIGINAL_URL",
+                "HTTP_X_REWRITE_URL",
+                "REQUEST_URI",
+                "RAW_URI",
+            ):
                 raw = environ.get(key, "")
                 if raw and not raw.startswith("/api/index"):
-                    environ["PATH_INFO"] = raw.split("?", 1)[0]
+                    clean_path = raw.split("?", 1)[0]
+                    if not clean_path.startswith("/"):
+                        clean_path = "/" + clean_path
+                    environ["PATH_INFO"] = clean_path
                     break
+            else:
+                if path in ("/api/index", "/api/index.py"):
+                    environ["PATH_INFO"] = "/"
+        elif not path.startswith("/"):
+            environ["PATH_INFO"] = "/" + path
         return self.wsgi_app(environ, start_response)
 
 
 app.wsgi_app = VercelPathFix(app.wsgi_app)
 
-# Vercel busca `app` a nivel de módulo
 __all__ = ["app"]

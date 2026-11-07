@@ -1,56 +1,36 @@
 # Deploy en Vercel + Supabase — Café & Barista
 
-## 1. Supabase: crear proyecto y tablas (5 min)
+## 1. Supabase: obtener la URL de conexión
 
-1. Entra a https://supabase.com > New project. Guarda el **Database Password**.
-2. Ve a **SQL Editor > New query**, pega todo el contenido de `supabase/schema.sql` y dale **Run**.
-3. Ve a **Project Settings > Database > Connection string > URI** y copia:
-   - **Pooler (para Vercel, recomendado)**: cambia el puerto a `6543` y agrega `?pgbouncer=true&sslmode=require`.
-     Ejemplo:
-     `postgresql://postgres:TU_PASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require&pgbouncer=true`
-   - **Directa (solo para el seed inicial)**: puerto `5432` con `?sslmode=require`.
-
-4. Seed inicial desde tu PC (PowerShell):
-   ```powershell
-   pip install -r requirements.txt
-   $env:DATABASE_URL="postgresql://postgres:TU_PASSWORD@db.TU_REF.supabase.co:5432/postgres?sslmode=require"
-   python seed.py
-   # Debe imprimir: Se cargaron 16 productos...
+1. Entra a https://supabase.com y abre tu proyecto (o crea uno nuevo).
+2. Haz clic en el botón **Connect** (arriba) o ve a **Project Settings > Database > Connection string > URI**.
+3. Copia la URL del **Transaction Pooler (puerto 6543)** o **Session Pooler (puerto 5432)** y reemplaza `[YOUR-PASSWORD]` por la contraseña de tu base de datos:
+   ```text
+   postgresql://postgres.TU_REF:TU_PASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require
    ```
+   > **Nota:** La aplicación ahora crea las tablas automáticamente (`products`, `orders`, `order_items`), limpia parámetros incompatibles con `psycopg2` (como `?pgbouncer=true` o `?supa=...`), codifica caracteres especiales en la contraseña y carga los 16 productos iniciales automáticamente si la tabla está vacía. También puedes ejecutar `supabase/schema.sql` manualmente en el SQL Editor si lo prefieres.
 
-## 2. Vercel: importar y configurar
+## 2. Vercel: variables de entorno y despliegue
 
-1. Sube este proyecto a GitHub y en https://vercel.com > **Add New > Project** > Import.
-2. **Framework Preset**: Other. **Root Directory**: la raíz del repo.
-   Vercel detecta `vercel.json` + `api/index.py` automáticamente (Python serverless).
-3. En **Environment Variables** agrega (Production + Preview):
-   - `DATABASE_URL` = la URL del **pooler** (puerto 6543)
-   - `FLASK_SECRET_KEY` = cadena larga aleatoria (`python -c "import secrets; print(secrets.token_hex(32))"`)
-   - `ADMIN_PASSWORD` = tu clave del panel `/admin`
-   - `WHATSAPP_NUMBER` = ej. `573173169936`
+1. En tu proyecto de Vercel ve a **Settings > Environment Variables** y agrega:
+   - `DATABASE_URL` = tu URI de conexión de Supabase (o usa la integración de Supabase en Vercel que define `POSTGRES_URL`, soportada automáticamente)
+   - `FLASK_SECRET_KEY` = cadena aleatoria larga
+   - `ADMIN_PASSWORD` = tu contraseña para `/admin`
+   - `WHATSAPP_NUMBER` = `573173169936`
    - `SHOP_NAME` = `Café & Barista`
    - `SHOP_LOCATION` = `Villavicencio, Colombia`
-   - `MP_ACCESS_TOKEN` = (opcional; sin esto el pago es por WhatsApp)
-4. **Deploy**. Verifica:
-   - `https://tu-app.vercel.app/api/health` → `{"ok":true,"db":"up"}`
-   - `https://tu-app.vercel.app/api/productos` → lista JSON
-   - `/admin/` entra con tu clave.
+   - `MP_ACCESS_TOKEN` = *(opcional; si se deja vacío, la compra se confirma directamente por WhatsApp)*
+2. Haz **Redeploy** (o haz `git push` a `main`).
+3. Verifica el estado en:
+   - `https://tu-dominio.vercel.app/api/health` → `{"db":"up","engine":"postgresql","ok":true,"products_count":16,"using_fallback":false}`
+   - `https://tu-dominio.vercel.app/api/productos` → catálogo JSON completo
+   - `https://tu-dominio.vercel.app/admin` → panel de administración
 
-## 3. Notas importantes (Vercel serverless)
-
-- No hay SQLite ni archivos persistentes: toda la data vive en Supabase.
-- `db.create_all()` **no** corre en Vercel; las tablas se crean con `schema.sql`.
-- El plan Hobby de Vercel duerme funciones tras inactividad: el primer request (cold start) tarda unos segundos, es normal.
-- MercadoPago `back_urls` usa `request.host_url`, así que en Vercel apuntan solas al dominio correcto.
-- Logs: Vercel Dashboard > tu proyecto > Logs / Observability.
-
-## 4. Desarrollo local
+## 3. Desarrollo local
 
 ```powershell
-Copy-Item .env.example .env
-# edita .env si quieres Supabase, o deja sin DATABASE_URL para SQLite
 pip install -r requirements.txt
 python seed.py
 python app.py
-# abre http://localhost:5000
+# Abre http://localhost:5000
 ```
