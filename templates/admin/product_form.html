@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-header">
     <h1>{{ "Editar" if producto else "Nuevo" }} producto</h1>
-    <a href="/admin/productos" class="btn-admin btn-admin-primary">← Volver</a>
+    <a href="/admin/productos" class="btn-admin btn-admin-outline">← Volver</a>
 </div>
 
 <form class="admin-form" method="POST">
@@ -16,57 +16,57 @@
         <div class="form-group">
             <label>Slug *</label>
             <input type="text" name="slug" value="{{ producto.slug if producto else '' }}" required>
-            <div class="help">Identificador para la URL. Ej: cafetera-francesa</div>
+            <div class="help">Identificador único sin espacios. Ej: chemex-clasica</div>
         </div>
     </div>
 
     <div class="form-group">
         <label>Descripción corta</label>
-        <textarea name="descripcion_corta">{{ producto.descripcion_corta if producto else '' }}</textarea>
-        <div class="help">Texto breve que aparece en la tarjeta del producto</div>
+        <textarea name="descripcion_corta" rows="2">{{ producto.descripcion_corta if producto else '' }}</textarea>
+        <div class="help">Resumen breve que se muestra en la tarjeta del catálogo</div>
     </div>
 
     <div class="form-group">
-        <label>Descripción larga</label>
-        <textarea name="descripcion" style="min-height:100px">{{ producto.descripcion if producto else '' }}</textarea>
-        <div class="help">Texto completo que aparece en el modal del producto</div>
+        <label>Descripción detallada</label>
+        <textarea name="descripcion" rows="4">{{ producto.descripcion if producto else '' }}</textarea>
+        <div class="help">Información completa para la vista rápida del producto</div>
     </div>
 
     <div class="form-row">
         <div class="form-group">
-            <label>Precio (COP) *</label>
+            <label>Precio en COP *</label>
             <input type="number" name="precio" value="{{ producto.precio if producto else '' }}" required>
         </div>
         <div class="form-group">
             <label>Categoría</label>
             <select name="categoria">
-                <option value="utensilios" {{ "selected" if producto and producto.categoria == "utensilios" else "" }}>Utensilios</option>
+                <option value="utensilios" {{ "selected" if producto and producto.categoria == "utensilios" else "" }}>Cafeteras &amp; Métodos (utensilios)</option>
+                <option value="herramientas" {{ "selected" if producto and producto.categoria == "herramientas" else "" }}>Molinos &amp; Precisión (herramientas)</option>
                 <option value="filtros" {{ "selected" if producto and producto.categoria == "filtros" else "" }}>Filtros</option>
-                <option value="herramientas" {{ "selected" if producto and producto.categoria == "herramientas" else "" }}>Herramientas</option>
-                <option value="accesorios" {{ "selected" if producto and producto.categoria == "accesorios" else "" }}>Accesorios</option>
-                <option value="kits" {{ "selected" if producto and producto.categoria == "kits" else "" }}>Kits</option>
+                <option value="accesorios" {{ "selected" if producto and producto.categoria == "accesorios" else "" }}>Tazas &amp; Cerámica (accesorios)</option>
+                <option value="kits" {{ "selected" if producto and producto.categoria == "kits" else "" }}>Kits Barista</option>
             </select>
         </div>
     </div>
 
     <div class="form-group">
-        <label>URL de la imagen</label>
-        <input type="url" name="imagen" value="{{ producto.imagen if producto else '' }}">
-        <div class="help">Usa imágenes de Unsplash o sube a imgur.com</div>
+        <label>Ruta o URL de la imagen</label>
+        <input type="text" name="imagen" value="{{ producto.imagen if producto else '' }}" placeholder="/img/products/chemex-clasica.jpg o https://...">
+        <div class="help">Acepta rutas locales (/img/products/...) o enlaces externos (https://...)</div>
     </div>
 
-    <div class="form-row">
+    <div class="form-row" style="margin-bottom:1.25rem">
         <div class="form-check">
             <input type="checkbox" name="destacado" id="destacado" {{ "checked" if producto and producto.destacado else "" }}>
-            <label for="destacado">Producto destacado</label>
+            <label for="destacado">Destacar en inicio (Más vendido)</label>
         </div>
         <div class="form-check">
             <input type="checkbox" name="stock" id="stock" {{ "checked" if not producto or producto.stock else "" }}>
-            <label for="stock">Disponible</label>
+            <label for="stock">Disponible en stock</label>
         </div>
     </div>
 
-    <button type="submit" class="btn-admin btn-admin-primary" style="margin-top:0.5rem">
+    <button type="submit" class="btn-admin btn-admin-primary">
         {{ "Guardar cambios" if producto else "Crear producto" }}
     </button>
 </form>

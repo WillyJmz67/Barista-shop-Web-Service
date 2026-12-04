@@ -1,16 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Pedido confirmado — Café & Barista{% endblock %}
+{% block title %}Pedido Confirmado — Café & Barista{% endblock %}
 {% block content %}
-<section class="section" style="padding:5rem 0;text-align:center;min-height:62vh;display:flex;align-items:center">
-    <div class="container" style="max-width:560px">
-        <p class="eyebrow">Confirmación</p>
-        <h1 style="font-family:var(--serif);font-size:2.8rem;color:var(--ink);margin:0.6rem 0">¡Pago registrado con éxito!</h1>
-        <p style="color:var(--ink-soft);margin-bottom:2rem;font-size:1.02rem">
-            Gracias por elegir Café &amp; Barista. {% if order_id %}Tu referencia de pedido es <strong>#{{ order_id }}</strong>.{% endif %} Prepararemos tus piezas con embalaje protegido y te enviaremos la guía de seguimiento.
+<section class="section" style="min-height:60vh;display:flex;align-items:center;text-align:center">
+    <div class="container" style="max-width:540px">
+        <span class="kicker">Confirmación</span>
+        <h1 class="section-title" style="margin:0.5rem 0 0.75rem">¡Pago recibido con éxito!</h1>
+        <p style="color:var(--ink-secondary);margin-bottom:1.8rem">
+            Gracias por tu compra. {% if order_id %}Tu orden <strong>#{{ order_id }}</strong> ya está registrada.{% endif %} Prepararemos tu pedido y te compartiremos la guía de despacho.
         </p>
-        <div style="display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap">
-            <a href="/" class="btn btn-primary">Volver al inicio</a>
-            <a href="/productos/" class="btn btn-light">Seguir explorando</a>
+        <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+            <a href="/" class="btn btn-primary">Ir al inicio</a>
+            <a href="/productos/" class="btn btn-outline">Seguir viendo tienda</a>
         </div>
     </div>
 </section>

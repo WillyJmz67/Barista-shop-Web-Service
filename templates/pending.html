@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Pago en proceso — Café & Barista{% endblock %}
 {% block content %}
-<section class="section" style="padding:5rem 0;text-align:center;min-height:62vh;display:flex;align-items:center">
-    <div class="container" style="max-width:560px">
-        <p class="eyebrow">Estado de transacción</p>
-        <h1 style="font-family:var(--serif);font-size:2.6rem;color:var(--ink);margin:0.6rem 0">Pago en verificación</h1>
-        <p style="color:var(--ink-soft);margin-bottom:2rem;font-size:1rem">
-            Tu entidad financiera está procesando el pago. Tan pronto se confirme, alistaremos tu pedido.
+<section class="section" style="min-height:60vh;display:flex;align-items:center;text-align:center">
+    <div class="container" style="max-width:540px">
+        <span class="kicker">En validación</span>
+        <h1 class="section-title" style="margin:0.5rem 0 0.75rem">Tu pago se está procesando</h1>
+        <p style="color:var(--ink-secondary);margin-bottom:1.8rem">
+            Te notificaremos apenas la entidad bancaria apruebe la transacción.
         </p>
         <a href="/" class="btn btn-primary">Volver a la tienda</a>
     </div>

@@ -3,50 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Café & Barista — Atelier de Café de Especialidad{% endblock %}</title>
-    <meta name="description" content="{% block meta_desc %}Boutique colombiana de herramientas de barismo, métodos de extracción, molinos de precisión y filtros para café de especialidad. Envíos a toda Colombia.{% endblock %}">
+    <title>{% block title %}Café & Barista — Insumos y Herramientas de Café{% endblock %}</title>
+    <meta name="description" content="{% block meta_desc %}Tienda especializada en insumos para café en Colombia: métodos de filtrado V60 y Chemex, molinos de muelas, básculas digitales, teteras cuello de cisne y filtros.{% endblock %}">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div class="announcement">
-        <div class="container announcement-inner">
-            <span class="announcement-item">☕ Despachos nacionales en 24–72h</span>
-            <span class="announcement-dot">✦</span>
-            <span class="announcement-item">Envío gratis desde $200.000 COP</span>
-            <span class="announcement-dot">✦</span>
-            <span class="announcement-item">Asesoría barista personalizada por WhatsApp</span>
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span>Envíos seguros a toda Colombia en 24–72h</span>
+            <span class="topbar-sep">•</span>
+            <span>Envío gratis en compras desde $200.000 COP</span>
+            <span class="topbar-sep">•</span>
+            <span>Atención personalizada por WhatsApp</span>
         </div>
     </div>
 
-    <nav class="navbar" id="navbar">
+    <header class="navbar" id="navbar">
         <div class="container nav-inner">
-            <a href="/" class="nav-logo" aria-label="Café y Barista inicio">
-                <span class="logo-mark">CB</span>
-                <span class="logo-text">Café <em>&amp;</em> Barista<small>Atelier · Colombia</small></span>
+            <a href="/" class="nav-brand" aria-label="Café y Barista Inicio">
+                <span class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <line x1="6" y1="2" x2="6" y2="4"/>
+                        <line x1="10" y1="2" x2="10" y2="4"/>
+                        <line x1="14" y1="2" x2="14" y2="4"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Café &amp; Barista</span>
+                    <span class="brand-sub">Insumos de Café · Colombia</span>
+                </span>
             </a>
-
-            <button class="nav-toggle" id="navToggle" aria-label="Menú">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-            </button>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="/" class="{{ 'active' if request.path == '/' else '' }}">Inicio</a></li>
                 <li><a href="/productos/" class="{{ 'active' if request.path.startswith('/productos') else '' }}">Catálogo</a></li>
-                <li><a href="/#guia-metodos">Guía de Extracción</a></li>
-                <li><a href="/nosotros/" class="{{ 'active' if request.path.startswith('/nosotros') else '' }}">La Casa</a></li>
-                <li>
-                    <a href="#" class="nav-cart" id="cartToggle" aria-label="Abrir carrito">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                        <span class="cart-label">Tu Selección</span>
-                        <span class="cart-badge hidden" id="cartBadge">0</span>
-                    </a>
-                </li>
+                <li><a href="/#calculadora-metodos">Guía de Métodos</a></li>
+                <li><a href="/nosotros/" class="{{ 'active' if request.path.startswith('/nosotros') else '' }}">Nosotros</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="cart-trigger" id="cartToggle" aria-label="Abrir carrito">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span>Carrito</span>
+                    <span class="cart-badge hidden" id="cartBadge">0</span>
+                </button>
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Menú">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
         </div>
-    </nav>
+    </header>
 
     <main>
         {% block content %}{% endblock %}
@@ -57,116 +69,110 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <h4>Café &amp; Barista</h4>
-                    <p>Atelier colombiano dedicado a los rituales del café filtrado y espresso en casa. Equipos calibrados, recetas de autor y acompañamiento directo por baristas.</p>
+                    <p>Tienda colombiana dedicada a los insumos y herramientas para café de especialidad. Equipamos barras caseras y cafeterías en todo el país.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Colecciones</h4>
+                    <h4>Categorías</h4>
                     <ul>
-                        <li><a href="/productos/?cat=utensilios">Métodos &amp; Utensilios</a></li>
-                        <li><a href="/productos/?cat=herramientas">Molinos &amp; Herramientas</a></li>
-                        <li><a href="/productos/?cat=filtros">Filtros de Precisión</a></li>
-                        <li><a href="/productos/?cat=accesorios">Cerámica &amp; Accesorios</a></li>
-                        <li><a href="/productos/?cat=kits">Kits de Barismo</a></li>
+                        <li><a href="/productos/?cat=utensilios">Cafeteras &amp; Métodos</a></li>
+                        <li><a href="/productos/?cat=herramientas">Molinos &amp; Precisión</a></li>
+                        <li><a href="/productos/?cat=filtros">Filtros de Papel e Inox</a></li>
+                        <li><a href="/productos/?cat=accesorios">Tazas &amp; Cerámica</a></li>
+                        <li><a href="/productos/?cat=kits">Kits de Iniciación</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Explorar</h4>
+                    <h4>Navegación</h4>
                     <ul>
-                        <li><a href="/productos/">Catálogo completo</a></li>
-                        <li><a href="/#guia-metodos">Guía de recetas barista</a></li>
-                        <li><a href="/nosotros/">Nuestra historia</a></li>
-                        <li><a href="/nosotros/#faq">Preguntas frecuentes</a></li>
+                        <li><a href="/productos/">Ver todo el catálogo</a></li>
+                        <li><a href="/#calculadora-metodos">Calculadora de ratios</a></li>
+                        <li><a href="/nosotros/">Sobre nosotros</a></li>
+                        <li><a href="/nosotros/#preguntas">Preguntas frecuentes</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Atención Directa</h4>
+                    <h4>Contacto Directo</h4>
                     <ul>
-                        <li><a href="#" id="footerWhatsApp">💬 Concierge por WhatsApp</a></li>
+                        <li><a href="#" id="footerWhatsApp">WhatsApp: Atención inmediata</a></li>
                         <li><a href="mailto:hola@cafebarista.co">hola@cafebarista.co</a></li>
-                        <li><a href="/nosotros/">Villavicencio, Meta · Colombia</a></li>
+                        <li><a href="/nosotros/">{{ shop_config.SHOP_LOCATION if shop_config else 'Villavicencio, Colombia' }}</a></li>
                     </ul>
                 </div>
             </div>
+
             <div class="footer-bottom">
-                <span>&copy; 2026 Café &amp; Barista Atelier. Todos los derechos reservados.</span>
-                <div class="footer-social">
-                    <a href="#" id="socialWhatsApp" title="WhatsApp">WhatsApp</a>
-                    <a href="/productos/" title="Catálogo">Catálogo</a>
-                    <a href="/admin/" title="Panel de Administración">Admin</a>
+                <span>&copy; 2026 Café &amp; Barista. Todos los derechos reservados.</span>
+                <div class="footer-links-inline">
+                    <a href="/productos/">Tienda</a>
+                    <a href="/nosotros/">Garantías</a>
+                    <a href="/admin/">Acceso Admin</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <button class="whatsapp-float" id="whatsappFloat" title="Hablar con un barista por WhatsApp" aria-label="WhatsApp">
+    <button type="button" class="whatsapp-float" id="whatsappFloat" title="Escríbenos por WhatsApp" aria-label="WhatsApp">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4Zm-3.6 4.2c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4 .7.3 1.2.4 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3l-.4-.2-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.6 7.6 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.5L9.4 6.7c-.2-.2-.4-.3-.9-.3Z"/></svg>
-        <span class="whatsapp-tooltip">Asesoría barista en vivo</span>
     </button>
 
+    <!-- Carrito Lateral -->
     <div class="cart-overlay" id="cartOverlay"></div>
     <aside class="cart-sidebar" id="cartSidebar" aria-label="Carrito de compras">
         <div class="cart-header">
-            <div>
-                <p class="eyebrow">Tu ritual en marcha</p>
-                <h2>Tu Selección</h2>
-            </div>
-            <button class="cart-close" id="cartClose" aria-label="Cerrar">✕</button>
+            <h2>Tu Carrito</h2>
+            <button type="button" class="icon-close" id="cartClose" aria-label="Cerrar">✕</button>
         </div>
 
-        <div class="shipping-progress-wrap" id="shippingProgressWrap">
-            <div class="shipping-progress-text" id="shippingProgressText">Agrega productos para envío nacional gratis</div>
-            <div class="shipping-progress-bar">
-                <div class="shipping-progress-fill" id="shippingProgressFill"></div>
+        <div class="shipping-bar-wrap">
+            <div class="shipping-bar-text" id="shippingBarText">Envío nacional gratis desde $200.000 COP</div>
+            <div class="shipping-bar-track">
+                <div class="shipping-bar-fill" id="shippingBarFill"></div>
             </div>
         </div>
 
-        <div class="cart-items" id="cartItems">
-            <div class="cart-empty">
-                <span class="empty-icon">☕</span>
-                <p>Tu selección está vacía.<br><span>Explora el catálogo y arma tu estación de café.</span></p>
-            </div>
-        </div>
+        <div class="cart-items" id="cartItems"></div>
 
         <div class="cart-footer" id="cartFooter" style="display:none">
-            <details class="cart-shipping-quick" id="cartShippingDetails">
-                <summary>📍 Agregar datos de entrega (opcional)</summary>
-                <div class="cart-shipping-fields">
-                    <input type="text" id="quickName" placeholder="Tu nombre completo">
-                    <input type="tel" id="quickPhone" placeholder="WhatsApp / Teléfono">
+            <details class="cart-shipping-box">
+                <summary>Datos de envío para agilizar tu pedido (opcional)</summary>
+                <div class="cart-shipping-inputs">
+                    <input type="text" id="quickName" placeholder="Nombre completo">
+                    <input type="tel" id="quickPhone" placeholder="Teléfono / WhatsApp">
                     <input type="text" id="quickCity" placeholder="Ciudad (ej. Villavicencio, Bogotá, Medellín)">
-                    <input type="text" id="quickAddress" placeholder="Dirección o indicaciones">
+                    <input type="text" id="quickAddress" placeholder="Dirección de entrega">
                 </div>
             </details>
 
             <div class="cart-total">
-                <span>Total estimado</span>
+                <span>Subtotal</span>
                 <span id="cartTotal">$0 COP</span>
             </div>
-            <p class="cart-note">Confirmamos disponibilidad, receta recomendada y envío directamente contigo por WhatsApp.</p>
-            <button class="cart-btn-pagar cart-btn-whatsapp" id="whatsappCheckoutBtn">
-                <span>Confirmar pedido por WhatsApp</span>
+            <p class="cart-note">Al confirmar, abriremos WhatsApp con el resumen listo para coordinar pago y despacho.</p>
+            <button type="button" class="cart-checkout-btn btn-whatsapp" id="whatsappCheckoutBtn">
+                Finalizar pedido por WhatsApp
             </button>
-            <button class="cart-btn-pagar cart-btn-mp" id="checkoutBtn" style="display:none;margin-top:0.5rem">
+            <button type="button" class="cart-checkout-btn btn-primary" id="checkoutBtn" style="display:none;margin-top:0.5rem">
                 Pagar online con MercadoPago
             </button>
         </div>
     </aside>
 
+    <!-- Modal Vista Rápida de Producto -->
     <div class="modal-overlay" id="productModal">
         <div class="modal">
-            <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+            <button type="button" class="icon-close modal-close-pos" id="modalClose" aria-label="Cerrar">✕</button>
             <div class="modal-grid">
                 <div>
                     <img class="modal-producto-img" id="modalImg" src="" alt="">
                 </div>
                 <div>
-                    <p class="eyebrow" id="modalCat">Selección de la casa</p>
+                    <span class="kicker" id="modalCat">Categoría</span>
                     <h3 class="modal-producto-nombre" id="modalNombre"></h3>
                     <p class="modal-producto-desc" id="modalDesc"></p>
-                    <div class="modal-specs">
-                        <span class="modal-spec-tag">✓ Garantía de calidad</span>
-                        <span class="modal-spec-tag">✓ Incluye guía de uso</span>
-                        <span class="modal-spec-tag">✓ Envío nacional</span>
+                    <div class="modal-pills">
+                        <span class="modal-pill">✓ En stock para envío</span>
+                        <span class="modal-pill">✓ Garantía directa</span>
+                        <span class="modal-pill">✓ Asesoría de receta</span>
                     </div>
                     <div class="modal-price-row">
                         <span class="modal-producto-precio" id="modalPrecio"></span>
@@ -177,8 +183,8 @@
                         </div>
                     </div>
                     <div class="modal-actions">
-                        <button class="btn btn-primary" id="modalAgregar">Añadir a mi selección</button>
-                        <button class="btn btn-whatsapp" id="modalWhatsApp">Consultar</button>
+                        <button type="button" class="btn btn-accent" id="modalAgregar">Agregar al carrito</button>
+                        <button type="button" class="btn btn-whatsapp" id="modalWhatsApp">Preguntar</button>
                     </div>
                 </div>
             </div>
@@ -187,7 +193,9 @@
 
     <div class="toast-container" id="toastContainer"></div>
 
-    <script src="/js/config.js"></script>
+    <script>
+        window.CONFIG = {{ (shop_config or {}) | tojson }};
+    </script>
     <script src="/js/main.js"></script>
     {% block scripts %}{% endblock %}
 </body>

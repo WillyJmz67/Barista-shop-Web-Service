@@ -1,14 +1,15 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/api/index"
+      "source": "/((?!css/|js/|img/|favicon\\.svg).*)",
+      "destination": "/api/index?__path=/$1"
     }
   ],
   "functions": {
     "api/index.py": {
       "maxDuration": 30,
-      "includeFiles": "{templates,css,js,img,data,supabase}/**"
+      "includeFiles": "{templates,data,supabase,public}/**"
     }
   }
 }

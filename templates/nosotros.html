@@ -1,77 +1,73 @@
 {% extends "base.html" %}
 
-{% block title %}La Casa — Café & Barista{% endblock %}
-{% block meta_desc %}La historia de Café & Barista en Villavicencio, Colombia: curaduría de insumos para café de especialidad, asesoría barista y envíos nacionales.{% endblock %}
+{% block title %}Nosotros — Café & Barista{% endblock %}
 
 {% block content %}
-<section class="about-hero">
+<section class="section" style="padding-top:3rem">
     <div class="container">
-        <p class="eyebrow" style="color:var(--gold-light)">Villavicencio, Colombia · Nuestro Manifiesto</p>
-        <h1>Menos objetos,<br>mejores mañanas.</h1>
-        <p>
-            Café &amp; Barista nace con una convicción simple: preparar una taza extraordinaria en casa no requiere llenar la cocina de máquinas complejas, sino contar con las herramientas precisas y saber cómo usarlas.
-        </p>
+        <div class="story-grid">
+            <div>
+                <span class="kicker">Nuestra Tienda · Villavicencio, Colombia</span>
+                <h1 class="section-title" style="font-size:clamp(2.2rem,4vw,3.2rem)">Acercamos el café de especialidad a cada hogar.</h1>
+                <p class="section-sub" style="max-width:none;margin-top:1rem">
+                    Café &amp; Barista nació para resolver un problema común en Colombia: producimos algunos de los mejores cafés del mundo, pero conseguir buenos utensilios de preparación, filtros originales y asesoría honesta suele ser difícil o costoso.
+                </p>
+                <p class="section-sub" style="max-width:none;margin-top:0.85rem">
+                    Probamos cada cafetera, molino y accesorio en nuestra propia barra antes de ofrecerlo. Cuando haces un pedido, hablas directamente con nosotros por WhatsApp para asegurar que lleves exactamente lo que necesitas.
+                </p>
+                <div style="margin-top:1.8rem;display:flex;gap:0.8rem;flex-wrap:wrap">
+                    <a href="/productos/" class="btn btn-accent">Explorar productos</a>
+                    <a href="#" id="aboutWhatsApp" class="btn btn-whatsapp">Escribirnos por WhatsApp</a>
+                </div>
+            </div>
+            <div class="story-media">
+                <img src="/img/story-barista-gear.jpg" alt="Insumos de barismo seleccionados por Café y Barista">
+            </div>
+        </div>
+
+        <div class="about-bento">
+            <div class="about-card">
+                <span class="about-num">01 · SELECCIÓN</span>
+                <h3>Catálogo especializado</h3>
+                <p>Sin productos de relleno: solo métodos de extracción, molinos de muelas, básculas precisas y consumibles originales.</p>
+            </div>
+            <div class="about-card">
+                <span class="about-num">02 · ACOMPAÑAMIENTO</span>
+                <h3>Asesoría real en cada compra</h3>
+                <p>¿No sabes si elegir V60, Chemex o AeroPress? Te guiamos según el perfil de taza que más disfrutas.</p>
+            </div>
+            <div class="about-card">
+                <span class="about-num">03 · CONFIANZA</span>
+                <h3>Envíos seguros y garantía</h3>
+                <p>Despachamos a cualquier ciudad o municipio de Colombia con empaque reforzado y garantía directa.</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="section">
+<section class="section section-alt" id="preguntas">
     <div class="container">
-        <div class="section-header">
-            <p class="eyebrow">Nuestros Pilares</p>
-            <h2>Por qué elegir nuestro Atelier</h2>
-            <p>Acompañamos tanto a quien prepara su primer V60 en casa como a barras de especialidad en toda Colombia.</p>
-            <div class="divider"></div>
-        </div>
-
-        <div class="about-grid">
-            <div class="about-card">
-                <span class="about-card-num">01 / CURADURÍA</span>
-                <strong>Probado en barra real</strong>
-                <span>Cada Chemex, molino de muelas, tetera y báscula pasa por nuestras manos antes de entrar al catálogo. Sin productos genéricos de relleno.</span>
-            </div>
-            <div class="about-card">
-                <span class="about-card-num">02 / EDUCACIÓN</span>
-                <strong>Receta y calibración</strong>
-                <span>Te ayudamos por WhatsApp a elegir el punto de molienda, temperatura del agua y ratio ideal según el origen del café que estés tomando.</span>
-            </div>
-            <div class="about-card">
-                <span class="about-card-num">03 / RESPALDO</span>
-                <strong>Garantía y repuestos</strong>
-                <span>Contamos con stock permanente de filtros de papel, mallas reutilizables y repuestos para que tu equipo dure muchos años.</span>
-            </div>
-        </div>
-
-        <div style="text-align:center;margin-top:2.5rem">
-            <a href="#" id="aboutWhatsApp" class="btn btn-primary">Hablar con un barista por WhatsApp</a>
-        </div>
-    </div>
-</section>
-
-<section class="section" id="faq" style="background:var(--ivory-2);border-top:1px solid var(--line)">
-    <div class="container">
-        <div class="section-header">
-            <p class="eyebrow">Resolvemos tus dudas</p>
-            <h2>Preguntas Frecuentes</h2>
-            <p>Todo lo que necesitas saber sobre pedidos, pagos y despachos nacionales.</p>
-            <div class="divider"></div>
+        <div class="section-head-center">
+            <span class="kicker">Dudas Frecuentes</span>
+            <h2 class="section-title">Cómo comprar y recibir tu pedido</h2>
         </div>
 
         <div class="faq-list">
             <details class="faq-item" open>
-                <summary>¿Cómo funciona la compra por WhatsApp?</summary>
-                <p>Agregas los productos que deseas a “Tu Selección”, completas opcionalmente tu nombre y ciudad, y al pulsar “Confirmar pedido por WhatsApp” se abre una conversación directa con nuestro equipo con el resumen detallado y número de pedido.</p>
+                <summary>¿Cómo funciona el pedido por WhatsApp?</summary>
+                <p>Agregas los productos que deseas al carrito, ingresas opcionalmente tu ciudad y nombre, y presionas “Finalizar pedido por WhatsApp”. Tu pedido queda registrado con número de orden y se abre nuestro chat con el detalle completo para coordinar pago y despacho.</p>
             </details>
             <details class="faq-item">
-                <summary>¿Cuánto tardan los envíos en Colombia?</summary>
-                <p>En Villavicencio entregamos el mismo día o al día hábil siguiente. Para Bogotá, Medellín, Cali, Bucaramanga y el resto del país, el tiempo estimado es de 24 a 72 horas hábiles por transportadora certificada.</p>
+                <summary>¿Cuáles son los tiempos y costos de envío?</summary>
+                <p>En Villavicencio entregamos el mismo día o al siguiente día hábil. Para Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y demás ciudades el tiempo es de 24 a 72 horas hábiles. En compras desde $200.000 COP el envío nacional es gratuito.</p>
             </details>
             <details class="faq-item">
-                <summary>¿Qué métodos de pago aceptan?</summary>
-                <p>Recibimos transferencia bancaria (Bancolombia, Nequi, Daviplata, Bre-B), enlace seguro de pago con tarjeta o PSE, y pago contraentrega en ciudades seleccionadas.</p>
+                <summary>¿Qué medios de pago reciben?</summary>
+                <p>Aceptamos Nequi, Daviplata, transferencia Bancolombia / Bre-B, link de pago con PSE o tarjeta, y pago contraentrega en ciudades habilitadas.</p>
             </details>
             <details class="faq-item">
-                <summary>¿Qué método recomiendan para empezar en el café de especialidad?</summary>
-                <p>El <strong>Kit Atelier Barista Iniciación</strong> (que incluye V60 en cerámica, filtros, báscula de 0.1g y tetera cuello de cisne) o una <strong>Prensa Francesa / AeroPress</strong> son los puntos de partida ideales por su consistencia y facilidad de limpieza.</p>
+                <summary>¿Con qué equipo recomiendan empezar?</summary>
+                <p>El <strong>Kit Barista Pour Over Completo</strong> incluye todo lo necesario (V60 cerámica, tetera cuello de cisne, báscula con cronómetro y filtros). Si buscas algo aún más rápido y todoterreno, la <strong>Prensa Francesa</strong> o el <strong>AeroPress</strong> son opciones infalibles.</p>
             </details>
         </div>
     </div>

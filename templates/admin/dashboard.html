@@ -2,20 +2,27 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 <div class="page-header">
-    <h1>Dashboard</h1>
+    <h1>Panel de Administración</h1>
+    {% if storage_mode in ['supabase_postgres', 'supabase_rest'] %}
+    <span class="admin-status-pill">● Conectado a Supabase ({{ 'PostgreSQL' if storage_mode == 'supabase_postgres' else 'API HTTPS' }})</span>
+    {% elif storage_mode == 'sqlite_local' %}
+    <span class="admin-status-pill">● Base de datos SQLite Local</span>
+    {% else %}
+    <span class="admin-status-pill warn">● Modo temporal (configura Supabase en Vercel)</span>
+    {% endif %}
 </div>
 
 <div class="stats-grid">
     <div class="stat-card">
-        <h3>Total productos</h3>
+        <h3>Productos</h3>
         <div class="stat-number">{{ total_products }}</div>
     </div>
     <div class="stat-card">
-        <h3>Total pedidos</h3>
+        <h3>Total Pedidos</h3>
         <div class="stat-number">{{ total_orders }}</div>
     </div>
     <div class="stat-card">
-        <h3>Ingresos totales</h3>
+        <h3>Ventas Estimadas</h3>
         <div class="stat-number revenue">{{ "{:,.0f}".format(total_revenue) }}</div>
     </div>
     <div class="stat-card">
@@ -28,29 +35,33 @@
     </div>
 </div>
 
-<h2 style="font-size:1.1rem;color:var(--admin-primary);margin-bottom:0.75rem">Pedidos recientes</h2>
+<h2 style="font-family:'Fraunces',serif;font-size:1.35rem;margin-bottom:0.85rem">Últimos pedidos</h2>
 {% if recent_orders %}
-<table class="admin-table">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Total</th>
-            <th>Estado</th>
-            <th>Fecha</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for o in recent_orders %}
-        <tr>
-            <td>{{ o.id }}</td>
-            <td>${{ "{:,.0f}".format(o.total) }} COP</td>
-            <td><span class="badge badge-{{ o.status.lower() }}">{{ o.status }}</span></td>
-            <td>{{ o.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for o in recent_orders %}
+            <tr>
+                <td>#{{ o.id }}</td>
+                <td>{{ o.customer_name or 'Pedido rápido WhatsApp' }}</td>
+                <td>${{ "{:,.0f}".format(o.total) }} COP</td>
+                <td><span class="badge badge-{{ o.status.lower() }}">{{ o.status }}</span></td>
+                <td>{{ o.created_at.strftime("%d/%m/%Y %H:%M") if o.created_at else '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% else %}
-<p style="color:var(--admin-text-light)">No hay pedidos aún.</p>
+<p style="color:var(--admin-text-light)">Aún no se registran pedidos.</p>
 {% endif %}
 {% endblock %}

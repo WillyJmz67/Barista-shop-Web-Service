@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const countEl = document.getElementById("catalogCount");
     if (countEl) {
-      countEl.textContent = `${list.length} ${list.length === 1 ? "pieza disponible" : "piezas disponibles"}`;
+      countEl.textContent = `${list.length} ${list.length === 1 ? "producto" : "productos"}`;
     }
 
     renderProductos(list, "productosGrid");
@@ -59,23 +59,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      currentSearch = e.target.value.trim();
-      applyFilters();
-    });
-  }
+  searchInput?.addEventListener("input", (e) => {
+    currentSearch = e.target.value.trim();
+    applyFilters();
+  });
 
-  if (sortSelect) {
-    sortSelect.addEventListener("change", (e) => {
-      currentSort = e.target.value;
-      applyFilters();
-    });
-  }
+  sortSelect?.addEventListener("change", (e) => {
+    currentSort = e.target.value;
+    applyFilters();
+  });
 
   btns.forEach(b => b.classList.remove("active"));
-  const activeBtn = document.querySelector(`.filtro-btn[data-cat="${currentCat}"]`) || document.querySelector('.filtro-btn[data-cat="todas"]');
-  if (activeBtn) activeBtn.classList.add("active");
+  const activeBtn = document.querySelector(`.filtro-btn[data-cat="${currentCat}"]`)
+    || document.querySelector('.filtro-btn[data-cat="todas"]');
+  activeBtn?.classList.add("active");
   applyFilters();
 });
 
@@ -92,9 +89,10 @@ function updateCategoryCounts(productos) {
 async function cargarProductos() {
   try {
     const res = await fetch("/api/productos");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (e) {
-    console.error("Error cargando productos:", e);
-    return null;
+    console.error("Error cargando catálogo:", e);
+    return [];
   }
 }

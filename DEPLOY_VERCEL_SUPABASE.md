@@ -1,36 +1,29 @@
-# Deploy en Vercel + Supabase — Café & Barista
+# Guía Rápida: Despliegue en Vercel + Supabase — Café & Barista
 
-## 1. Supabase: obtener la URL de conexión
+## 1. Preparar Supabase (2 minutos)
 
-1. Entra a https://supabase.com y abre tu proyecto (o crea uno nuevo).
-2. Haz clic en el botón **Connect** (arriba) o ve a **Project Settings > Database > Connection string > URI**.
-3. Copia la URL del **Transaction Pooler (puerto 6543)** o **Session Pooler (puerto 5432)** y reemplaza `[YOUR-PASSWORD]` por la contraseña de tu base de datos:
-   ```text
-   postgresql://postgres.TU_REF:TU_PASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require
-   ```
-   > **Nota:** La aplicación ahora crea las tablas automáticamente (`products`, `orders`, `order_items`), limpia parámetros incompatibles con `psycopg2` (como `?pgbouncer=true` o `?supa=...`), codifica caracteres especiales en la contraseña y carga los 16 productos iniciales automáticamente si la tabla está vacía. También puedes ejecutar `supabase/schema.sql` manualmente en el SQL Editor si lo prefieres.
+1. Abre tu proyecto en [Supabase](https://supabase.com) y ve a **SQL Editor > New query**.
+2. Pega todo el contenido de `supabase/schema.sql` y pulsa **Run** (crea las tablas `products`, `orders` y `order_items`).
+3. Obtén tus credenciales (la app soporta **ambos** métodos automáticamente):
+   - **Método 1 — Connection Pooler (`DATABASE_URL`)**: Haz clic en el botón **Connect** (arriba en Supabase) > pestaña **ORM / URI** > selecciona **Transaction Pooler (puerto 6543)** o **Session Pooler (puerto 5432)**:
+     ```text
+     postgresql://postgres.TU_PROJECT_REF:TU_PASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require
+     ```
+     > **Importante:** En Vercel **no uses** la conexión directa `db.TU_REF.supabase.co:5432` porque esa dirección es exclusivamente IPv6 y las funciones de Vercel solo tienen salida IPv4. Usa siempre `*.pooler.supabase.com` o el Método 2.
+   - **Método 2 — API HTTPS (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`)**: En **Project Settings > API**, copia **Project URL** y la clave **`service_role`** (o `anon`). También funciona automáticamente si instalas la **Integración oficial de Supabase en Vercel** (que inyecta `POSTGRES_URL`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` sola).
 
-## 2. Vercel: variables de entorno y despliegue
+## 2. Configurar Variables en Vercel
 
-1. En tu proyecto de Vercel ve a **Settings > Environment Variables** y agrega:
-   - `DATABASE_URL` = tu URI de conexión de Supabase (o usa la integración de Supabase en Vercel que define `POSTGRES_URL`, soportada automáticamente)
-   - `FLASK_SECRET_KEY` = cadena aleatoria larga
-   - `ADMIN_PASSWORD` = tu contraseña para `/admin`
-   - `WHATSAPP_NUMBER` = `573173169936`
-   - `SHOP_NAME` = `Café & Barista`
-   - `SHOP_LOCATION` = `Villavicencio, Colombia`
-   - `MP_ACCESS_TOKEN` = *(opcional; si se deja vacío, la compra se confirma directamente por WhatsApp)*
-2. Haz **Redeploy** (o haz `git push` a `main`).
-3. Verifica el estado en:
-   - `https://tu-dominio.vercel.app/api/health` → `{"db":"up","engine":"postgresql","ok":true,"products_count":16,"using_fallback":false}`
-   - `https://tu-dominio.vercel.app/api/productos` → catálogo JSON completo
-   - `https://tu-dominio.vercel.app/admin` → panel de administración
+En tu proyecto de Vercel ve a **Settings > Environment Variables** y define:
 
-## 3. Desarrollo local
+- `DATABASE_URL` *(o `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`)*
+- `ADMIN_PASSWORD` = tu contraseña para entrar a `/admin`
+- `WHATSAPP_NUMBER` = ej. `573173169936`
+- `FLASK_SECRET_KEY` = cadena aleatoria larga
 
-```powershell
-pip install -r requirements.txt
-python seed.py
-python app.py
-# Abre http://localhost:5000
-```
+Haz **Redeploy** en Vercel (o `git push` a `main`). En el primer arranque, si la tabla `products` está vacía, la aplicación cargará automáticamente los **16 productos** con sus fotografías de estudio.
+
+## 3. Verificación en Producción
+
+- Abre `https://tu-dominio.vercel.app/api/health` → verás `"supabase_connected": true` y `"storage_mode": "supabase_postgres"` (o `"supabase_rest"`). Si falta alguna variable en Vercel, el campo `"hint"` te indicará exactamente cuál agregar.
+- Abre `https://tu-dominio.vercel.app/admin` → verás el indicador verde **Conectado a Supabase**.

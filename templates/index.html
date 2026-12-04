@@ -1,330 +1,273 @@
 {% extends "base.html" %}
 
-{% block title %}Café & Barista — Atelier de Insumos y Herramientas para Café{% endblock %}
+{% block title %}Café & Barista — Tienda de Insumos y Equipos para Café{% endblock %}
 
 {% block content %}
 <section class="hero">
-    <div class="container hero-grid">
-        <div>
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                <span>Villavicencio · Colombia — Curaduría Barista</span>
-            </div>
-            <h1>El ritual del <span>café de especialidad</span>, elevado al detalle.</h1>
-            <p class="lead">
-                Equipamiento de precisión para amantes del buen café y barras de especialidad: métodos de filtrado, molinos de muelas calibradas, teteras cuello de cisne y accesorios eternos.
-            </p>
-            <div class="hero-buttons">
-                <a href="/productos/" class="btn btn-gold">Explorar el catálogo</a>
-                <a href="#" class="btn btn-secondary" id="heroWhatsApp">Asesoría por WhatsApp</a>
-            </div>
-            <div class="hero-meta">
-                <div>
-                    <strong>16+</strong>
-                    <span>Herramientas de autor</span>
+    <div class="container hero-bento">
+        <div class="hero-copy">
+            <div>
+                <div class="hero-pill">
+                    <span class="hero-pill-dot"></span>
+                    <span>Tienda Especializada · Envíos a toda Colombia</span>
                 </div>
-                <div>
-                    <strong>0.1g</strong>
-                    <span>Precisión en barra</span>
+                <h1>Insumos de precisión para tu <em>mejor taza</em> en casa.</h1>
+                <p class="hero-lead">
+                    Encuentra cafeteras de especialidad, molinos de muelas calibradas, básculas 0.1g, teteras cuello de cisne y filtros originales. Arma tu pedido en segundos y confírmalo directo por WhatsApp.
+                </p>
+                <div class="hero-ctas">
+                    <a href="/productos/" class="btn btn-accent">Explorar catálogo</a>
+                    <a href="#" class="btn btn-outline" id="heroWhatsApp">Asesoría por WhatsApp</a>
                 </div>
-                <div>
-                    <strong>24–72h</strong>
-                    <span>Envío a toda Colombia</span>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong>16+ Insumos</strong>
+                    <span>Disponibles para despacho</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>24 a 72 h</strong>
+                    <span>Entrega nacional asegurada</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>100% Directo</strong>
+                    <span>Atención humana sin bots</span>
                 </div>
             </div>
         </div>
 
-        <div class="hero-visual">
-            <div class="hero-visual-frame">
-                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Extracción de café en método Pour Over V60" onerror="this.onerror=null;this.src='/img/placeholder/ritual-barista.svg'">
-            </div>
-            <div class="hero-floating-top">
-                <span>RECETA DEL DÍA · V60</span>
-                <strong>Ratio 1:15 · 92°C · 2:45 min</strong>
-            </div>
-            <div class="hero-card">
-                <p class="eyebrow">Estación Recomendada</p>
-                <strong>Kit Atelier Barista Iniciación</strong>
-                <span>V60 Cerámica + Báscula 0.1g + Tetera 600ml + 50 Filtros — $320.000 COP</span>
-                <a href="/productos/?cat=kits" class="hero-card-link">Ver el kit completo →</a>
+        <div class="hero-media">
+            <img src="/img/hero-coffee-bar.jpg" alt="Barra de café filtrado con V60, Chemex, tetera cuello de cisne y báscula digital">
+            <div class="hero-spotlight">
+                <div class="hero-spotlight-info">
+                    <small>Estación Completa Recomendada</small>
+                    <strong>Kit Barista Pour Over Completo</strong>
+                    <span>V60 Cerámica + Tetera Gooseneck + Báscula 0.1g + Filtros — $320.000</span>
+                </div>
+                <a href="/productos/?cat=kits" class="btn btn-primary" style="padding:0.65rem 1.15rem;font-size:0.82rem;white-space:nowrap">Ver kit →</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="trust-strip">
-    <div class="container trust-grid">
-        <div class="trust-item">
-            <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+<section class="benefits-bar">
+    <div class="container benefits-grid">
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <div>
-                <h3>Curaduría en Barra</h3>
-                <p>Probamos cada molino, filtro y método antes de incluirlo en el catálogo.</p>
+                <h3>Calidad Comprobada</h3>
+                <p>Materiales durables: acero inoxidable 304, vidrio borosilicato y cerámica térmica.</p>
             </div>
         </div>
-        <div class="trust-item">
-            <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             </div>
             <div>
-                <h3>Receta Personalizada</h3>
-                <p>Tu pedido incluye guía de molienda, temperatura y tiempos de vertido.</p>
+                <h3>Embalaje Anti-Impacto</h3>
+                <p>Cada pieza de vidrio o cerámica viaja protegida con garantía total de llegada.</p>
             </div>
         </div>
-        <div class="trust-item">
-            <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
             <div>
-                <h3>Despacho Protegido</h3>
-                <p>Embalaje anti-impacto para vidrio borosilicato y cerámica hacia todo el país.</p>
+                <h3>Guía de Extracción</h3>
+                <p>Te ayudamos a calibrar molienda, ratio y temperatura según tu café favorito.</p>
             </div>
         </div>
-        <div class="trust-item">
-            <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
             <div>
-                <h3>Compra Sin Fricción</h3>
-                <p>Arma tu carrito en segundos y confirma directamente por WhatsApp.</p>
+                <h3>Compra Ágil en WhatsApp</h3>
+                <p>Selecciona tus productos en la web y coordina transferencia, PSE o contraentrega.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section class="section">
+<section class="section" style="padding-top:1rem">
     <div class="container">
-        <div class="section-header">
-            <p class="eyebrow">Universos de Extracción</p>
-            <h2>Equipa tu barra por especialidad</h2>
-            <p>Cinco familias de herramientas diseñadas para extraer la máxima dulzura, acidez y cuerpo de cada grano.</p>
-            <div class="divider"></div>
+        <div class="section-head">
+            <div>
+                <span class="kicker">Explora por Categoría</span>
+                <h2 class="section-title">Todo para armar tu estación de café</h2>
+            </div>
+            <a href="/productos/" class="btn btn-outline">Ver los 16 productos →</a>
         </div>
 
         <div class="categorias-grid">
             <a href="/productos/?cat=utensilios" class="categoria-card">
-                <div class="categoria-top">
-                    <span class="categoria-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14l-4 8v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-6L5 4z"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
-                    </span>
-                    <span class="categoria-num">01</span>
+                <div class="categoria-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14l-4 8v6a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-6L5 4z"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
                 </div>
                 <div>
-                    <h3>Utensilios &amp; Métodos</h3>
+                    <h3>Cafeteras &amp; Métodos</h3>
                     <p>Chemex, V60, Prensa Francesa, AeroPress y Moka Italiana.</p>
                 </div>
-                <span class="categoria-cta">Explorar →</span>
+                <span class="categoria-arrow">Ver métodos →</span>
             </a>
 
             <a href="/productos/?cat=herramientas" class="categoria-card">
-                <div class="categoria-top">
-                    <span class="categoria-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-                    </span>
-                    <span class="categoria-num">02</span>
+                <div class="categoria-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
                 </div>
                 <div>
-                    <h3>Herramientas Pro</h3>
-                    <p>Molinos de muelas, básculas 0.1g, teteras Gooseneck y pitchers.</p>
+                    <h3>Molinos &amp; Precisión</h3>
+                    <p>Molinos manuales y eléctricos, básculas 0.1g, teteras y jarras.</p>
                 </div>
-                <span class="categoria-cta">Explorar →</span>
+                <span class="categoria-arrow">Ver herramientas →</span>
             </a>
 
             <a href="/productos/?cat=filtros" class="categoria-card">
-                <div class="categoria-top">
-                    <span class="categoria-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                    </span>
-                    <span class="categoria-num">03</span>
+                <div class="categoria-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
                 </div>
                 <div>
-                    <h3>Filtros de Precisión</h3>
-                    <p>Papel oxigenado V60, triple capa Chemex y mallas inox.</p>
+                    <h3>Filtros de Café</h3>
+                    <p>Filtros de papel oxigenado V60, Chemex Bonded y malla inox.</p>
                 </div>
-                <span class="categoria-cta">Explorar →</span>
+                <span class="categoria-arrow">Ver filtros →</span>
             </a>
 
             <a href="/productos/?cat=accesorios" class="categoria-card">
-                <div class="categoria-top">
-                    <span class="categoria-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-                    </span>
-                    <span class="categoria-num">04</span>
+                <div class="categoria-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
                 </div>
                 <div>
-                    <h3>Cerámica &amp; Tazas</h3>
-                    <p>Tazas de gres torneadas a mano para resaltar notas sensoriales.</p>
+                    <h3>Tazas &amp; Cerámica</h3>
+                    <p>Vasos de gres torneados a mano para conservar temperatura y aroma.</p>
                 </div>
-                <span class="categoria-cta">Explorar →</span>
+                <span class="categoria-arrow">Ver cerámica →</span>
             </a>
 
             <a href="/productos/?cat=kits" class="categoria-card">
-                <div class="categoria-top">
-                    <span class="categoria-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-                    </span>
-                    <span class="categoria-num">05</span>
+                <div class="categoria-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="5"/><path d="M4 12v10h16V12"/><path d="M12 7v15"/></svg>
                 </div>
                 <div>
-                    <h3>Kits de Barismo</h3>
-                    <p>Estaciones completas listas para regalar o iniciar tu barra.</p>
+                    <h3>Kits Barista</h3>
+                    <p>Combos completos con ahorro especial para iniciar o regalar.</p>
                 </div>
-                <span class="categoria-cta">Explorar →</span>
+                <span class="categoria-arrow">Ver kits →</span>
             </a>
         </div>
     </div>
 </section>
 
-<section class="section destacados">
+<section class="section section-alt">
     <div class="container">
-        <div class="section-header">
-            <p class="eyebrow">Favoritos de la Barra</p>
-            <h2>Piezas Destacadas</h2>
-            <p>Las herramientas más elegidas por baristas y apasionados del café de especialidad en Colombia.</p>
-            <div class="divider"></div>
+        <div class="section-head">
+            <div>
+                <span class="kicker">Selección Principal</span>
+                <h2 class="section-title">Los insumos más vendidos</h2>
+                <p class="section-sub">Equipos esenciales elegidos por baristas y amantes del café en casa.</p>
+            </div>
+            <a href="/productos/" class="btn btn-primary">Ir al catálogo completo</a>
         </div>
 
         <div class="productos-grid" id="destacadosGrid"></div>
-
-        <div style="text-align:center;margin-top:2.8rem">
-            <a href="/productos/" class="btn btn-primary">Ver los 16 productos del catálogo →</a>
-        </div>
     </div>
 </section>
 
-<section class="section brew-guide" id="guia-metodos">
+<section class="section" id="calculadora-metodos">
     <div class="container">
-        <div class="section-header">
-            <p class="eyebrow" style="color:var(--gold-light)">Laboratorio Sensorial</p>
-            <h2>Guía Interactiva de Extracción</h2>
-            <p>Selecciona tu método favorito para consultar los parámetros exactos que usamos en nuestra barra.</p>
-            <div class="divider"></div>
+        <div class="section-head-center">
+            <span class="kicker">Calculadora Barista Interactiva</span>
+            <h2 class="section-title">Recetas exactas para cada método</h2>
+            <p class="section-sub">Elige tu cafetera y la cantidad de tazas para calcular al instante los gramos de café y agua recomendados.</p>
         </div>
 
         <div class="brew-tabs" id="brewTabs">
-            <button class="brew-tab active" data-method="v60">V60 Pour Over</button>
-            <button class="brew-tab" data-method="chemex">Chemex Clásica</button>
-            <button class="brew-tab" data-method="prensa">Prensa Francesa</button>
-            <button class="brew-tab" data-method="aeropress">AeroPress</button>
-            <button class="brew-tab" data-method="moka">Moka Italiana</button>
+            <button type="button" class="brew-tab active" data-method="v60">V60 Pour Over</button>
+            <button type="button" class="brew-tab" data-method="chemex">Chemex</button>
+            <button type="button" class="brew-tab" data-method="prensa">Prensa Francesa</button>
+            <button type="button" class="brew-tab" data-method="aeropress">AeroPress</button>
+            <button type="button" class="brew-tab" data-method="moka">Moka Italiana</button>
         </div>
 
-        <div class="brew-panel" id="brewPanel">
+        <div class="brew-bento">
             <div>
-                <p class="eyebrow" style="color:var(--gold-light)" id="brewCategory">Filtrado por gravedad · Claridad &amp; Notas Florales</p>
-                <h3 class="brew-title" id="brewTitle">Hario V60 · Receta Base</h3>
-                <p class="brew-desc" id="brewDesc">Ideal para cafés colombianos de altura (Huila, Nariño, Tolima). Resalta la acidez cítrica brillante, aromas florales y una sedosidad limpia en boca.</p>
+                <div class="brew-header">
+                    <span class="kicker" id="brewKicker">Filtrado por gravedad · Taza limpia y floral</span>
+                    <h3 id="brewTitle">Dripper V60</h3>
+                    <p id="brewDesc">Resalta las notas frutales, cítricas y florales de los cafés suaves colombianos con una textura ligera y cristalina.</p>
+                </div>
+
+                <div class="cup-selector">
+                    <span>Cantidad a preparar:</span>
+                    <button type="button" class="cup-btn" data-cups="1">1 taza</button>
+                    <button type="button" class="cup-btn active" data-cups="2">2 tazas</button>
+                    <button type="button" class="cup-btn" data-cups="4">4 tazas</button>
+                </div>
+
                 <div class="brew-metrics">
                     <div class="brew-metric">
-                        <span>Ratio</span>
-                        <strong id="brewRatio">1 : 15</strong>
+                        <small>Café / Agua</small>
+                        <strong id="brewDose">30g / 450ml</strong>
                     </div>
                     <div class="brew-metric">
-                        <span>Molienda</span>
+                        <small>Molienda</small>
                         <strong id="brewGrind">Media-fina</strong>
                     </div>
                     <div class="brew-metric">
-                        <span>Agua</span>
+                        <small>Temperatura</small>
                         <strong id="brewTemp">92 °C</strong>
                     </div>
                     <div class="brew-metric">
-                        <span>Tiempo</span>
+                        <small>Tiempo total</small>
                         <strong id="brewTime">2:45 min</strong>
                     </div>
                 </div>
-                <a href="/productos/?cat=utensilios" class="btn btn-gold" id="brewCta">Ver utensilios para este método</a>
+
+                <a href="/productos/?cat=utensilios" class="btn btn-accent">Ver equipos para este método</a>
             </div>
-            <div class="brew-steps">
-                <h4>Paso a paso del ritual</h4>
-                <ol id="brewStepsList">
-                    <li><span class="brew-step-num">1</span><span>Purga el filtro de papel con agua caliente para eliminar sabores celulósicos y precalentar el cono.</span></li>
-                    <li><span class="brew-step-num">2</span><span>Agrega 20g de café fresco (molienda media-fina) y vierte 50ml de agua en espiral para el bloom durante 35 segundos.</span></li>
-                    <li><span class="brew-step-num">3</span><span>Realiza dos vertidos lentos con tetera cuello de cisne hasta completar 300ml totales a los 2:00 minutos.</span></li>
-                    <li><span class="brew-step-num">4</span><span>Deja drenar hasta los 2:45 min, sirve en taza precalentada y disfruta.</span></li>
-                </ol>
+
+            <div class="brew-steps-card">
+                <h4>Preparación paso a paso</h4>
+                <ol class="brew-steps-list" id="brewStepsList"></ol>
             </div>
         </div>
     </div>
 </section>
 
-<section class="section">
-    <div class="container craft">
-        <div class="craft-visual">
-            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=950&q=80" alt="Preparación artesanal de café filtrado" onerror="this.onerror=null;this.src='/img/placeholder/la-casa.svg'">
+<section class="section" style="padding-top:0">
+    <div class="container story-grid">
+        <div class="story-media">
+            <img src="/img/story-barista-gear.jpg" alt="Molino manual de café en madera de nogal, filtros de papel y jarra barista">
         </div>
         <div>
-            <p class="eyebrow">Filosofía de la Casa</p>
-            <h2>Menos artefactos, mejores mañanas.</h2>
-            <p>
-                Una taza memorable en casa no requiere máquinas industriales costosas, sino tres elementos bien alineados: molienda consistente, control de vertido y un método noble.
+            <span class="kicker">Por qué comprar con nosotros</span>
+            <h2 class="section-title">Herramientas pensadas para durar años en tu cocina.</h2>
+            <p class="section-sub" style="max-width:none;margin-top:0.85rem">
+                Sabemos que pasar del café instantáneo o tradicional al café de especialidad puede parecer complejo. Por eso seleccionamos únicamente insumos confiables, fáciles de usar y con repuestos siempre disponibles en Colombia.
             </p>
-            <p>
-                En Café &amp; Barista seleccionamos cada pieza pensando en su durabilidad térmica, ergonomía y honestidad de materiales: acero quirúrgico, vidrio borosilicato, madera natural y gres artesanal.
-            </p>
-            <ul class="check-list">
-                <li>Insumos calibrados y probados por baristas en Colombia</li>
-                <li>Acompañamiento real post-compra por WhatsApp</li>
-                <li>Repuestos, filtros y accesorios siempre disponibles en stock</li>
+            <ul class="story-list">
+                <li><span class="story-check">✓</span> Stock real de filtros V60, Chemex y AeroPress todo el año</li>
+                <li><span class="story-check">✓</span> Asesoría directa por WhatsApp para elegir tu primer equipo</li>
+                <li><span class="story-check">✓</span> Despachos rápidos desde Villavicencio hacia todo el país</li>
             </ul>
-            <a href="/nosotros/" class="btn btn-primary">Conocer nuestra historia</a>
+            <a href="/nosotros/" class="btn btn-outline">Conocer más sobre Café &amp; Barista</a>
         </div>
     </div>
 </section>
 
-<section class="section" style="background:var(--ivory-2);border-top:1px solid var(--line)">
+<section class="section" style="padding-top:0">
     <div class="container">
-        <div class="section-header">
-            <p class="eyebrow">Comunidad en Casa</p>
-            <h2>Lo que dicen nuestros clientes</h2>
-            <p>Baristas caseros y cafeterías de especialidad que ya armaron su rincón de café con nosotros.</p>
-            <div class="divider"></div>
+        <div class="cta-banner">
+            <div>
+                <span class="kicker" style="color:#f29d7e">Cafeterías &amp; Café de Origen</span>
+                <h2>¿Buscas dotar tu cafetería o encargar café en grano?</h2>
+                <p>Armamos cotizaciones a medida para barras de café, oficinas y regalos corporativos, además de lotes frescos de café especial colombiano bajo pedido.</p>
+            </div>
+            <a href="#" class="btn btn-whatsapp" id="bannerWhatsApp" data-wa-msg="¡Hola Café & Barista! Quiero cotizar insumos / café especial por WhatsApp.">Cotizar por WhatsApp</a>
         </div>
-
-        <div class="testimonials-grid">
-            <article class="testimonial-card">
-                <div>
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p class="testimonial-quote">“Compré el Kit Atelier con V60 y la tetera cuello de cisne. Me enviaron por WhatsApp la receta exacta para el café que tenía en casa y el cambio en sabor fue inmediato.”</p>
-                </div>
-                <div class="testimonial-author">
-                    <strong>Camila Restrepo</strong>
-                    <span>Medellín · Kit Barista</span>
-                </div>
-            </article>
-            <article class="testimonial-card">
-                <div>
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p class="testimonial-quote">“La Chemex llegó a Bogotá impecablemente empacada en 24 horas. La calidad del vidrio borosilicato y los filtros originales hacen toda la diferencia.”</p>
-                </div>
-                <div class="testimonial-author">
-                    <strong>Andrés Villamil</strong>
-                    <span>Bogotá · Chemex 6 Tazas</span>
-                </div>
-            </article>
-            <article class="testimonial-card">
-                <div>
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p class="testimonial-quote">“El molino manual de muelas cónicas tiene una consistencia brutal para el precio. Excelente atención desde Villavicencio.”</p>
-                </div>
-                <div class="testimonial-author">
-                    <strong>Santiago Pardo</strong>
-                    <span>Villavicencio · Molino Manual</span>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<section class="newsletter">
-    <div class="container">
-        <p class="eyebrow" style="color:var(--gold-light)">Círculo Barista</p>
-        <h2>Recetas de autor, lotes especiales y preventas</h2>
-        <p>Únete a nuestra carta mensual. Cero spam, solo cultura de café de especialidad.</p>
-        <form class="newsletter-form" id="newsletterForm">
-            <input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
-            <button type="submit">Suscribirme</button>
-        </form>
     </div>
 </section>
 {% endblock %}
